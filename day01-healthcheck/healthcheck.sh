@@ -2,22 +2,44 @@
 
 set -e -u -o pipefail
 
-sudo apt update
-
+echo "################################################"
+#Hostname
+echo "Printing Hostname"
+echo "################################################"
 hostname
-
+echo "################################################"
+#Uptime
+echo "Printing Uptime"
+echo "################################################"
 uptime
-
+echo "################################################"
+#Date
+echo "Printing Date"
+echo "################################################"
 date
-
+echo "################################################"
+#CPU Load Avg
+echo "Printing CPU Load Avg"
+echo "################################################"
 cat /proc/loadavg
-
+echo "################################################"
+#Free Memory
+echo "Printing Free Memory"
+echo "################################################"
 free | grep Mem | awk '{print $3/$2 * 100.0}'
-
+echo "################################################"
+echo "Printing Disk Usage"
+echo "################################################"
 df -h
-
+echo "################################################"
+#Top 5 Proc.
+echo "Printing Top 5 Proc."
+echo "################################################"
 ps aux | sort -nrk 3,3 | head -n 5
-
+echo "################################################"
+#Is the Service is running
+echo "Printing Service Status"
+echo "################################################"
 check_service() {
   local svc="$1"
   if systemctl is-active --quiet "$svc"; then
