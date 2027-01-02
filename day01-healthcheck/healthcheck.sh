@@ -1,7 +1,7 @@
 #!/bin/bash
 
 set -e -u -o pipefail
-
+##########
 echo "################################################"
 #Hostname
 echo "Printing Hostname"
